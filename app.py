@@ -1,8 +1,20 @@
 from fastapi import FastAPI
 from pydantic import BaseModel
+from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI()
 
+origins = [
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+]
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,       # or ["*"] during local dev
+    allow_credentials=True,
+    allow_methods=["*"],         # important: lets OPTIONS, POST, etc through
+    allow_headers=["*"],
+)
 
 class SentimentRequest(BaseModel):
     text: str
